@@ -1,0 +1,267 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https:;">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>MC Modpack Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="splashScreen" class="splash-screen">
+      <div class="splash-inner">
+        <div class="splash-logo">ModManager</div>
+        <div class="splash-byline">By 17Sjmoo</div>
+        <div class="splash-progress">
+          <div id="splashProgressBar" class="splash-progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="setupScreen" class="setup-screen">
+      <div class="setup-card">
+        <div class="eyebrow">Primo avvio</div>
+        <h2>Benvenuto</h2>
+        <p class="setup-subtitle">Imposta il tuo nick di Minecraft e completa la configurazione iniziale. 67</p>
+
+        <label class="field">
+          <span>Nick Minecraft</span>
+          <input id="setupMinecraftNick" type="text" placeholder="Inserisci il tuo nick" />
+        </label>
+
+        <label class="field">
+          <span>Cartella mods</span>
+          <div class="inline-input">
+            <input id="setupModsPath" type="text" readonly placeholder="Scegli la cartella mods di Minecraft" />
+            <button id="setupChooseMods" type="button">Scegli</button>
+          </div>
+        </label>
+
+        <button id="setupSave" class="primary-btn full-width">Salva e apri l'app</button>
+      </div>
+    </div>
+
+    <div id="appView" class="app-view hidden">
+      <header>
+        <div>
+          <h1>ModManager</h1>
+          <div id="appVersionBadge" class="badge">v0.0.0</div>
+        </div>
+        <div id="config">
+          <button id="settingsBtn" class="icon-button" title="Impostazioni"><span class="material-symbols-rounded">settings</span></button>
+          <button id="importPackBtn" class="icon-button" title="Importa modpack"><span class="material-symbols-rounded">file_upload</span></button>
+          <button id="btn-config"><span class="material-symbols-rounded">folder_open</span> Configura cartella mods</button>
+          <span id="modsPath">nessuna cartella impostata</span>
+        </div>
+      </header>
+
+      <div class="welcome-banner">
+        <div class="badge">Benvenuto</div>
+        <h2><span id="welcomeName">Giocatore</span></h2>
+        <p id="welcomeMeta">Creato da 17Sjmoo</p>
+
+        <div class="welcome-metrics">
+          <div class="metric-card">
+            <span>Nick</span>
+            <strong id="welcomeNickMetric">Giocatore</strong>
+          </div>
+          <div class="metric-card">
+            <span>Cartella mods</span>
+            <strong id="welcomePathMetric">Non impostata</strong>
+          </div>
+        </div>
+      </div>
+
+      <main class="dashboard">
+        <aside class="sidebar">
+          <div class="panel-header">
+            <h3>Modpack</h3>
+            <button id="newPackBtn" class="small-btn"><span class="material-symbols-rounded">add</span> Nuovo</button>
+          </div>
+
+          <div id="modpackList" class="modpack-list"></div>
+        </aside>
+
+        <section class="content-panel">
+          <div id="modpackCreateView" class="view-panel">
+            <h3>Crea modpack</h3>
+
+            <div class="grid two-col">
+              <label class="field">
+                <span>Nome modpack</span>
+                <input id="newPackName" type="text" placeholder="Es. Create" />
+              </label>
+
+              <label class="field">
+                <span>Versione Minecraft</span>
+                <select id="newPackMcVersion">
+                  <option value="">Caricamento...</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid two-col">
+              <label class="field">
+                <span>Loader</span>
+                <select id="newPackLoader">
+                  <option value="fabric">Fabric</option>
+                  <option value="forge">Forge</option>
+                  <option value="neoforge">NeoForge</option>
+                  <option value="quilt">Quilt</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Versione loader</span>
+                <select id="newPackLoaderVersion">
+                  <option value="latest">Ultima disponibile</option>
+                  <option value="0.16.10">0.16.10</option>
+                  <option value="0.15.11">0.15.11</option>
+                  <option value="0.14.24">0.14.24</option>
+                  <option value="47.3.0">47.3.0</option>
+                  <option value="47.2.0">47.2.0</option>
+                  <option value="0.1.0">0.1.0</option>
+                </select>
+              </label>
+            </div>
+
+            <button id="createPackBtn" class="primary-btn"><span class="material-symbols-rounded">library_add</span> Crea modpack</button>
+          </div>
+
+          <div id="modpackDetailView" class="view-panel hidden">
+            <div class="detail-header">
+              <div>
+                <div class="eyebrow small">Modpack</div>
+                <h3 id="selectedPackTitle">Modpack</h3>
+              </div>
+              <div class="detail-actions">
+                <button id="backToDashboardBtn" class="secondary-btn"><span class="material-symbols-rounded">arrow_back</span> Home</button>
+                <button id="checkPackHealthBtn" class="secondary-btn"><span class="material-symbols-rounded">health_and_safety</span> Verifica pack</button>
+                <button id="installSelectedPackBtn" class="primary-btn"><span class="material-symbols-rounded">download</span> Installa nella cartella mods</button>
+              </div>
+            </div>
+
+            <div class="detail-toolbar">
+              <input id="modSearchInput" placeholder="Cerca mod su Modrinth" />
+              <button id="modSearchBtn"><span class="material-symbols-rounded">search</span> Cerca</button>
+            </div>
+
+            <div class="filter-row">
+              <select id="modSearchSort">
+                <option value="relevance">Rilevanza</option>
+                <option value="downloads">Downloads</option>
+                <option value="follows">Followers</option>
+              </select>
+              <select id="modSearchCategory">
+                <option value="">Tutte</option>
+                <option value="fabric">Fabric</option>
+                <option value="forge">Forge</option>
+                <option value="quilt">Quilt</option>
+                <option value="optimization">Optimization</option>
+                <option value="utility">Utility</option>
+              </select>
+            </div>
+
+            <div id="detailResults" class="results-list"></div>
+
+            <div class="upload-section">
+              <h4>Carica mod .jar manualmente</h4>
+              <input id="manualModsInput" type="file" multiple accept=".jar" />
+            </div>
+
+            <div class="selected-mods-panel">
+              <h4>Mod selezionate</h4>
+              <div id="selectedModsList" class="selected-mods-list"></div>
+            </div>
+
+            <div id="packHealthPanel" class="selected-mods-panel hidden">
+              <h4>Stato pack</h4>
+              <div id="packHealthOutput" class="selected-mods-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="versionModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <h3>Seleziona versione</h3>
+        <div id="versionList"></div>
+        <div class="modal-actions">
+          <button id="versionCancel"><span class="material-symbols-rounded">close</span> Annulla</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="contextMenu" class="context-menu hidden" aria-hidden="true">
+      <button data-action="edit"><span class="material-symbols-rounded">edit</span> Modifica</button>
+      <button data-action="export"><span class="material-symbols-rounded">share</span> Esporta</button>
+      <button data-action="delete"><span class="material-symbols-rounded">delete</span> Elimina</button>
+    </div>
+
+    <div id="settingsModal" class="modal" aria-hidden="true">
+      <div class="modal-content settings-panel">
+        <div class="settings-header">
+          <h3>Impostazioni</h3>
+          <div class="settings-header-actions">
+            <button id="settingsBackBtn" class="icon-button small" title="Torna alla home"><span class="material-symbols-rounded">arrow_back</span></button>
+            <button id="settingsCloseBtn" class="icon-button small"><span class="material-symbols-rounded">close</span></button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Nick Minecraft</span>
+          <input id="settingsNick" type="text" placeholder="Inserisci il tuo nick" />
+        </label>
+
+        <label class="field">
+          <span>Cartella mods</span>
+          <div class="inline-input">
+            <input id="settingsModsPath" type="text" readonly placeholder="Scegli la cartella mods" />
+            <button id="settingsChooseMods" type="button">Scegli</button>
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Tema</span>
+          <select id="settingsTheme">
+            <option value="dark">Scuro</option>
+            <option value="light">Chiaro</option>
+          </select>
+        </label>
+
+        <div class="settings-actions">
+          <button id="settingsSaveBtn" class="primary-btn">Salva e riavvia</button>
+        </div>
+            <div style="margin-top:12px; display:flex; gap:8px; justify-content:space-between;">
+              <div>
+                <button id="backupBtn" class="small-btn">Backup mods</button>
+                <button id="restoreBtn" class="small-btn">Ripristina backup</button>
+              </div>
+              <div>
+                <button id="checkUpdatesBtn" class="small-btn">Controlla aggiornamenti</button>
+              </div>
+            </div>
+      </div>
+    </div>
+
+    <div id="confirmModal" class="modal" aria-hidden="true">
+      <div class="modal-content confirm-modal">
+        <div class="confirm-icon"><span class="material-symbols-rounded">warning</span></div>
+        <h3 id="confirmTitle">Conferma</h3>
+        <p id="confirmMessage">Sei sicuro di voler continuare?</p>
+        <div class="modal-actions confirm-actions">
+          <button id="confirmCancel" class="secondary-btn">Annulla</button>
+          <button id="confirmAccept" class="danger-btn">Conferma</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
